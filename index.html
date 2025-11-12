@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Gallery App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+      text-align: center;
+    }
+
+    /* Grid layout for the gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    /* Each image container */
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      background: #fff;
+    }
+
+    /* Images */
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+      display: block;
+    }
+
+    /* Zoom & fade effect */
+    .gallery-item:hover img {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+
+    /* Caption on hover */
+    .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 10px 0;
+      background: rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(100%);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* When hovered */
+    .gallery-item:hover .caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive caption text */
+    @media (max-width: 600px) {
+      .caption {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>✨ Image Gallery App ✨</h1>
+
+  <div class="gallery">
+    <div class="gallery-item">
+      <img src="https://picsum.photos/id/1015/600/400" alt="Nature 1">
+      <div class="caption">Beautiful Mountain View</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/id/1025/600/400" alt="Nature 2">
+      <div class="caption">Majestic Eagle</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/id/1043/600/400" alt="Nature 3">
+      <div class="caption">Peaceful Lake</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/id/1059/600/400" alt="Nature 4">
+      <div class="caption">Sunset Over Fields</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/id/1069/600/400" alt="Nature 5">
+      <div class="caption">Winding Road</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/id/1084/600/400" alt="Nature 6">
+      <div class="caption">Calm Ocean Waves</div>
+    </div>
+  </div>
+
+  <script>
+    // Optional: open image in new tab when clicked
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        window.open(img.src, '_blank');
+      });
+    });
+  </script>
+</body>
+</html>
